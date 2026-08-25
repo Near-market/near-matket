@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Near Market - Hyper-Local Daily Deals & WB Meta Ad Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans, Outfit & Hind Siliguri -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#ff2e63',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#0f172a'
+                        },
+                        cyber: {
+                            violet: '#6366f1',
+                            pink: '#ec4899',
+                            gold: '#fbbf24',
+                            emerald: '#10b981',
+                            dark: '#090d16'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Hind Siliguri', 'sans-serif'],
+                        display: ['Outfit', 'Hind Siliguri', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+        }
+        .hero-mesh {
+            background: radial-gradient(circle at 10% 20%, rgba(255, 46, 99, 0.25) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.25) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.15) 0%, transparent 50%),
+                        #0f172a;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 46, 99, 0.4);
+            box-shadow: 0 12px 30px -10px rgba(255, 46, 99, 0.25);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col relative pb-20 md:pb-0 selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Announcement Ticker -->
+    <div id="topBanner" class="bg-gradient-to-r from-rose-600 via-purple-600 to-amber-500 text-white text-xs py-2 px-4 font-semibold flex items-center justify-between shadow-lg relative z-50">
+        <div class="container mx-auto flex items-center justify-center gap-2 text-center overflow-hidden">
+            <span class="inline-block animate-pulse text-amber-300">⚡</span>
+            <span id="txtBannerMsg" class="truncate">Super Deals in West Bengal! Express <strong>24-48 Hours Cash On Delivery (COD)</strong> in your pincode!</span>
+            <span class="hidden md:inline-flex bg-slate-900/80 backdrop-blur-md text-amber-300 text-[10px] px-2.5 py-0.5 rounded-full font-bold ml-2 border border-amber-300/30">CODE: NEAR2026</span>
+        </div>
+        <button onclick="dismissBanner()" class="text-white/80 hover:text-white p-1 shrink-0"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-xl border-b border-slate-800 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- App Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="filterCategory('all')">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-500 via-purple-600 to-amber-400 p-0.5 shadow-lg shadow-rose-500/20 group-hover:scale-105 transition duration-300">
+                    <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-rose-400 text-xl font-black">
+                        🛍️
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
+                        Near<span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300">Market</span>
+                    </h1>
+                    <p class="text-[9px] text-slate-400 font-bold tracking-widest uppercase">HYPER-LOCAL WB DEALS HUB</p>
+                </div>
+            </div>
+
+            <!-- Pincode Indicator Pill -->
+            <div class="hidden md:flex items-center gap-2 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 px-4 py-2 rounded-2xl text-xs font-semibold text-slate-200 transition shadow-inner cursor-pointer" onclick="openLocationModal()">
+                <i class="fas fa-location-dot text-rose-500 animate-pulse"></i>
+                <span class="text-slate-400">Pincode Status:</span>
+                <span id="currentLocText" class="text-emerald-400 font-mono font-bold">COD Available (All 6-Digit Pins)</span>
+            </div>
+
+            <!-- Header Right Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Dual Language Toggle -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-2xl font-bold border border-slate-700/50 transition">
+                    <i class="fas fa-globe text-rose-400"></i>
+                    <span id="langBtnText">EN / বাংলা</span>
+                </button>
+
+                <!-- Customer Account / Login Button -->
+                <button id="userAuthBtn" onclick="openCustomerAuthModal()" class="flex items-center gap-1.5 text-xs bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-3.5 py-2 rounded-2xl font-bold border border-slate-700/50 transition">
+                    <i class="fas fa-user-circle text-rose-400 text-sm"></i>
+                    <span id="txtUserAuthBtn">Login / Register</span>
+                </button>
+
+                <!-- Admin & Meta Ad Hub Button -->
+                <button onclick="openAdminModalWithAuth()" class="flex items-center gap-1.5 text-xs bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-slate-950 px-3.5 py-2 rounded-2xl font-black shadow-lg shadow-rose-600/20 transition">
+                    <i class="fas fa-lock text-slate-950"></i>
+                    <span class="hidden sm:inline" id="txtAdminBtn">Admin & Meta Ads</span>
+                </button>
+
+                <!-- Cart Drawer Button -->
+                <button onclick="toggleCartDrawer()" class="relative bg-slate-800 hover:bg-slate-700 text-rose-400 p-2.5 rounded-2xl border border-slate-700/80 transition shadow-inner">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                    <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-rose-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-950 shadow-md">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner & Pincode Checker Section -->
+    <section class="hero-mesh border-b border-slate-800 py-10 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                    <span id="txtHeroTag">West Bengal's #1 Express Cash On Delivery Deals</span>
+                </div>
+                <h2 id="txtHeroTitle" class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                    Get Today's Hot Deals <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-purple-300 to-amber-300">Delivered To Your Doorstep!</span>
+                </h2>
+                <p id="txtHeroDesc" class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+                    Order high demand trending products with 100% Cash On Delivery protection. Check express 24-48 hour delivery in your area below!
+                </p>
+                
+                <!-- Pincode Check Form -->
+                <div class="bg-slate-900/90 p-2 sm:p-3 rounded-2xl border border-slate-800 shadow-xl max-w-md flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-grow">
+                        <i class="fas fa-map-pin absolute left-3.5 top-3.5 text-rose-500 text-xs"></i>
+                        <input type="text" id="pincodeInput" maxlength="6" placeholder="Enter 6-digit WB Pincode..." class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 pl-9 pr-3 text-xs text-white font-mono focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <button onclick="checkPincodeAvailability()" class="bg-gradient-to-r from-rose-600 to-amber-500 text-slate-950 font-extrabold text-xs px-5 py-2.5 rounded-xl hover:opacity-95 transition shadow-lg shrink-0">
+                        <span id="txtCheckBtn">Check Delivery</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flash Deal Countdown Card -->
+            <div class="lg:col-span-5 bg-slate-900/80 p-6 rounded-3xl border border-slate-800 backdrop-blur-md shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-24 h-24 bg-rose-500/10 rounded-full blur-2xl"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-extrabold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+                        <i class="fas fa-bolt"></i> <span id="txtTimerLabel">FLASH SALE ENDS IN</span>
+                    </span>
+                    <span id="countdownTimer" class="font-mono text-xs font-black bg-rose-600/20 text-rose-400 px-3 py-1 rounded-full border border-rose-500/30">
+                        07 : 35 : 42
+                    </span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-300 border-b border-slate-800/80 pb-2">
+                        <span>🚀 Next Dispatch Slot</span>
+                        <span class="text-emerald-400">Today, 5:00 PM</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-300 border-b border-slate-800/80 pb-2">
+                        <span>🛡️ Payment Security</span>
+                        <span class="text-amber-300">Pay Cash at Doorstep</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area & Catalog -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        <!-- Products Catalog Section -->
+        <section id="productCatalog" class="space-y-6">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-white flex items-center gap-2">
+                        <span class="text-rose-500">🔥</span> <span id="txtCatalogTitle">Local Daily Deals Catalog</span>
+                    </h2>
+                    <p class="text-xs text-slate-400" id="txtCatalogSub">Curated trending products updated daily based on WB local demand</p>
+                </div>
+
+                <span id="activeAreaTag" class="text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 px-4 py-1.5 rounded-full backdrop-blur-md">
+                    📍 Express COD Enabled
+                </span>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 hide-scrollbar">
+                <button onclick="filterCategory('all')" class="px-4 py-2 rounded-2xl text-xs font-extrabold bg-rose-600 text-white shadow-lg shrink-0" id="txtCatAll">
+                    All Deals (<span id="countAll">0</span>)
+                </button>
+                <button onclick="filterCategory('trending')" class="px-4 py-2 rounded-2xl text-xs font-extrabold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-rose-500/40 shrink-0" id="txtCatHot">
+                    🔥 Hot Trends
+                </button>
+                <button onclick="filterCategory('festive')" class="px-4 py-2 rounded-2xl text-xs font-extrabold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-rose-500/40 shrink-0" id="txtCatFestive">
+                    ✨ Festive Specials
+                </button>
+                <button onclick="filterCategory('gadgets')" class="px-4 py-2 rounded-2xl text-xs font-extrabold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-rose-500/40 shrink-0" id="txtCatGadgets">
+                    ⚡ Smart Gadgets
+                </button>
+                <button onclick="filterCategory('fashion')" class="px-4 py-2 rounded-2xl text-xs font-extrabold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-rose-500/40 shrink-0" id="txtCatFashion">
+                    👗 Fashion & Apparel
+                </button>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Customer Login / Sign Up Modal -->
+    <div id="customerAuthModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 w-full max-w-md rounded-3xl border border-slate-800 shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3 class="font-black text-sm text-white" id="modalAuthHeader">Customer Portal</h3>
+                </div>
+                <button onclick="closeCustomerAuthModal()" class="text-slate-400 hover:text-white p-1"><i class="fas fa-times text-lg"></i></button>
+            </div>
+
+            <!-- Tabs header -->
+            <div class="flex border-b border-slate-800 bg-slate-950/50 text-xs font-bold">
+                <button id="custTabLoginBtn" onclick="switchCustomerTab('login')" class="w-1/2 py-3 border-b-2 border-rose-500 text-rose-400 bg-slate-900">
+                    Log In
+                </button>
+                <button id="custTabRegisterBtn" onclick="switchCustomerTab('register')" class="w-1/2 py-3 border-b-2 border-transparent text-slate-400 hover:text-white">
+                    Create Account (Sign Up)
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <!-- Form: Log In -->
+                <form id="formCustomerLogin" onsubmit="handleCustomerLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Mobile Number or Email</label>
+                        <input type="text" id="loginIdInput" required placeholder="Enter mobile number or email" class="w-full text-xs px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Password</label>
+                        <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full text-xs px-4 py-3 bg-slate-950 border border-slate-800 rounded-2xl text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-rose-600 via-purple-600 to-amber-500 text-slate-950 py-3.5 rounded-2xl font-black text-xs shadow-xl hover:opacity-95 transition">
+                        Log In Now
+                    </button>
+                </form>
+
+                <!-- Form: Sign Up (Register) -->
+                <form id="formCustomerRegister" onsubmit="handleCustomerRegister(event)" class="space-y-3 hidden">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Full Name *</label>
+                        <input type="text" id="regNameInput" required placeholder="e.g. Suman Roy" class="w-full text-xs px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-2xl text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">Mobile (WhatsApp) *</label>
+                            <input type="tel" id="regPhoneInput" required placeholder="10 Digit Mobile" class="w-full text-xs px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-2xl text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">WB Pincode *</label>
+                            <input type="text" id="regPinInput" required maxlength="6" placeholder="700001" class="w-full text-xs px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-2xl text-white font-mono focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Full Delivery Address *</label>
+                        <input type="text" id="regAddressInput" required placeholder="House No, Street / Area Name" class="w-full text-xs px-4 py-2.5 bg-slate-950 border border-slate-800 rounded-2xl text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Create Password *</label>
+                        <input type="password" id="regPasswordInput" required minlength="4" pla
